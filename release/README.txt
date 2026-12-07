@@ -7,7 +7,8 @@ Run it directly (Windows)
   2. Double-click start.bat. On the first run it downloads the Minecraft 1.8 assets (about 115 MB)
      into assets\ unless they already exist in %APPDATA%\.minecraft\assets.
   3. Game data (saves, options, resource packs) lives in game\.
-  Environment variables: OCB_USERNAME (player name, default Player), OCB_JAVA_OPTS (extra JVM options),
+  Environment variables: OCB_USERNAME (player name, default Player), OCB_GAME_DIR (game data folder, default game),
+  OCB_JAVA_OPTS (extra JVM options),
   JAVA_HOME (which Java to use).
 
 Use it from a launcher (HMCL, PCL, the official launcher, ...)

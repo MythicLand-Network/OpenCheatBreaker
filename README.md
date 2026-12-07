@@ -19,6 +19,6 @@ Requires JDK 25 and network access to Maven Central (test dependencies). The gam
 
 IntelliJ IDEA: `File > Open` and select this directory. The project settings (`.idea/`) and the **OpenCheatBreaker** run configuration (`.run/OpenCheatBreaker.run.xml`) are included in the repository; set the Gradle JVM to JDK 25. The working directory is `run/` and game data lives in `run/mc/`.
 
-Game sounds use Paulscode's pure Java Sound backend (`LibraryJavaSound`) instead of OpenAL, so the OpenAL native libraries are not needed (LWJGL's OpenAL could not be loaded from a path with non-ASCII characters, which left the game silent). Only the LWJGL and JInput natives for display and input remain in `run/natives`.
+Game sounds use Paulscode's OpenAL backend (`LibraryLWJGLOpenAL`) to avoid Java Sound clip shutdown stalls during combat. The OpenAL native libraries are included alongside the LWJGL and JInput natives; use a game installation path without non-ASCII characters so LWJGL can load them.
 
 [![QQ Group 1078719379](https://img.shields.io/badge/QQ%20Group-1078719379-12B7F5?logo=tencentqq&logoColor=white)](https://qm.qq.com/q/OnrCkjX7Y4)

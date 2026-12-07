@@ -58,7 +58,7 @@ val gameRunDir = layout.projectDirectory.dir("run")
 
 val prepareGameRun = tasks.register("prepareGameRun") {
     group = "application"
-    description = "Creates run/mc and copies the CheatBreaker launcher's natives (without the OpenAL libraries, sound uses the Java Sound backend) and assets into run/ (only files that are missing or changed)"
+    description = "Creates run/mc and copies the CheatBreaker launcher's natives and assets into run/ (only files that are missing or changed)"
     val launcher = launcherDir
     val run = gameRunDir
     doLast {
@@ -70,7 +70,7 @@ val prepareGameRun = tasks.register("prepareGameRun") {
         for (name in listOf("natives", "assets")) {
             val source = downloads.resolve(name)
             val target = run.asFile.resolve(name)
-            source.walkTopDown().filter { it.isFile && !it.name.contains("openal", ignoreCase = true) }.forEach { file ->
+            source.walkTopDown().filter { it.isFile }.forEach { file ->
                 val copy = target.resolve(file.relativeTo(source).path)
                 if (!copy.isFile || copy.length() != file.length()) {
                     copy.parentFile.mkdirs()
@@ -181,7 +181,7 @@ val releasePackage = tasks.register("releasePackage") {
             ZipFile(nativeJar).use { zip ->
                 for (entry in zip.entries().asSequence()) {
                     val name = entry.name
-                    if (entry.isDirectory || name.startsWith("META-INF/") || name.contains("openal", ignoreCase = true)) {
+                    if (entry.isDirectory || name.startsWith("META-INF/")) {
                         continue
                     }
                     File(nativesDir, name).outputStream().use { out -> zip.getInputStream(entry).use { it.copyTo(out) } }

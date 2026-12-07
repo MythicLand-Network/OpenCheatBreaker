@@ -142,6 +142,17 @@
     },
     {
       "downloads": {
+        "artifact": {
+          "path": "com/paulscode/librarylwjglopenal/20100824/librarylwjglopenal-20100824.jar",
+          "sha1": "73e80d0794c39665aec3f62eee88ca91676674ef",
+          "size": 18981,
+          "url": "https://libraries.minecraft.net/com/paulscode/librarylwjglopenal/20100824/librarylwjglopenal-20100824.jar"
+        }
+      },
+      "name": "com.paulscode:librarylwjglopenal:20100824"
+    },
+    {
+      "downloads": {
         "classifiers": {
           "natives-windows": {
             "path": "org/lwjgl/lwjgl/lwjgl-platform/2.9.4-nightly-20150209/lwjgl-platform-2.9.4-nightly-20150209-natives-windows.jar",

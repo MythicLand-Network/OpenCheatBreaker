@@ -3,6 +3,7 @@ setlocal EnableExtensions
 cd /d "%~dp0"
 
 if not defined OCB_USERNAME set "OCB_USERNAME=Player"
+if not defined OCB_GAME_DIR set "OCB_GAME_DIR=game"
 
 set "JAVA=java"
 if defined JAVA_HOME if exist "%JAVA_HOME%\bin\java.exe" set "JAVA=%JAVA_HOME%\bin\java.exe"
@@ -16,8 +17,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "tools\download-assets.ps1" 
 if errorlevel 1 goto assets_failed
 
 :assets_ready
-if not exist "game" mkdir "game"
-"%JAVA%" %OCB_JAVA_OPTS% @runtime\java.args Start --username "%OCB_USERNAME%" --gameDir game --assetsDir "%ASSETS%" --uuid 00000000000000000000000000000001 --accessToken 0 --userType legacy --width 854 --height 480 --installationID 00000000-0000-0000-0000-000000000000 --websocketToken 0 --launcherVersion 2026.10.0 %*
+if not exist "%OCB_GAME_DIR%" mkdir "%OCB_GAME_DIR%"
+"%JAVA%" %OCB_JAVA_OPTS% @runtime\java.args Start --username "%OCB_USERNAME%" --gameDir "%OCB_GAME_DIR%" --assetsDir "%ASSETS%" --uuid 00000000000000000000000000000001 --accessToken 0 --userType legacy --width 854 --height 480 --installationID 00000000-0000-0000-0000-000000000000 --websocketToken 0 --launcherVersion 2026.10.0 %*
 if errorlevel 1 pause
 exit /b %ERRORLEVEL%
 

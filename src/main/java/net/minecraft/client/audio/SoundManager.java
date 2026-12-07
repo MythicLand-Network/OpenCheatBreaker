@@ -33,8 +33,7 @@ import paulscode.sound.SoundSystemException;
 import paulscode.sound.SoundSystemLogger;
 import paulscode.sound.Source;
 import paulscode.sound.codecs.CodecJOrbis;
-import paulscode.sound.libraries.LibraryJavaSound;
-import com.cheatbreaker.client.audio.JavaSoundMixer;
+import paulscode.sound.libraries.LibraryLWJGLOpenAL;
 
 public class SoundManager {
    public static Marker LOG_MARKER = MarkerManager.getMarker("SOUNDS");
@@ -57,11 +56,10 @@ public class SoundManager {
       this.options = gameSettings;
 
       try {
-         SoundSystemConfig.addLibrary(LibraryJavaSound.class);
-         JavaSoundMixer.select();
+         SoundSystemConfig.addLibrary(LibraryLWJGLOpenAL.class);
          SoundSystemConfig.setCodec("ogg", CodecJOrbis.class);
       } catch (SoundSystemException e) {
-         logger.error(LOG_MARKER, "Error linking with the LibraryJavaSound plug-in", e);
+         logger.error(LOG_MARKER, "Error linking with the LibraryLWJGLOpenAL plug-in", e);
       }
    }
 
